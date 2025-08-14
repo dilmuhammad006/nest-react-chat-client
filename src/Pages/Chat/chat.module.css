@@ -1,21 +1,14 @@
 .chat-wrapper {
-  max-width: 1432px;
   width: 100%;
   margin: 0 auto;
-  height: 90vh;
-  margin-top: 20px;
-  border-radius: 16px;
-  padding: 16px;
+  height: 100vh;
   display: flex;
   justify-content: space-between;
-  background-color: #003060;
-  border: 1px solid #055c9d;
 }
 .user-wrapper {
-  max-width: 300px;
+  min-width: 300px;
   width: 100%;
   padding: 16px;
-  border-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -23,48 +16,42 @@
   height: 100%;
   overflow-y: auto;
   flex: 1;
-  background-color: #003060;
-  border: 1px solid #055c9d;
+  background-color: #252b3d;
+  border-right: 0.1px solid #8a9ba8;
 }
 .message-wrapper {
-  max-width: 1050px;
   width: 100%;
-  padding: 16px;
   border-radius: 8px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #003060;
-  /* border: 1px solid #055c9d; */
 }
 .message-input {
   padding: 8px 16px;
-  border-radius: 8px;
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  background-color: #05416f;
-
+  gap: 16px;
+  background-color: #252b3d;
+  padding: 16px;
+  border-top: 0.1px solid #8a9ba8;
 
   textarea {
     width: 100%;
     padding: 8px 16px;
+    border-radius: 8px;
     height: auto;
-    background-color: transparent;
+    background-color: #4a5568;
     border: none;
     resize: none;
     color: white;
 
-    &::placeholder{
+    &::placeholder {
       color: white;
     }
   }
 }
 
-.room-name {
-  font-size: 20px;
-}
 .messages {
   display: flex;
   flex-direction: column;
@@ -73,8 +60,6 @@
   border-radius: 8px;
   height: 430px;
   overflow-y: auto;
-  background-color: #003060;
-  border: 1px solid #055c9d;
   flex: 1;
   scrollbar-width: none;
 }
@@ -83,5 +68,12 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
-  padding: 16px;
+  padding: 24px;
+  background-color: #252b3d;
+  border-bottom: 0.1px solid #8a9ba8;
+
+}
+.room-name , .users-title{
+  font-size: 20px;
+  color: #6b9fff ;
 }

@@ -13,24 +13,32 @@ const Chat = () => {
   const { roomName, userName } = useParams();
   const [messages, setMessages] = useState<Message[]>([]);
   const [users, setUsers] = useState<User[]>([]);
+  const [render, setRender] = useState(false);
   const navigate = useNavigate();
   const { handleSubmit, reset, register } = useForm<CommonMessageProps>();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    getmessages();
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  const getmessages = () => {
+  useEffect(() => {
     if (!roomName) return;
 
     socket.emit("get-messages", roomName);
     socket.emit("get-users", roomName);
 
-    const handleRoomMessage = (data: Message[]) => setMessages(data);
-    const handleUsersByRoom = (data: User[]) => setUsers(data);
-    const handleReplyError = (error: string) => toast.error(error);
+    const handleRoomMessage = (data: Message[]) => {
+      setMessages(data);
+    };
+
+    const handleUsersByRoom = (data: User[]) => {
+      setUsers(data);
+    };
+
+    const handleReplyError = (error: string) => {
+      toast.error(error);
+    };
 
     socket.on("room-message", handleRoomMessage);
     socket.on("users-by-room", handleUsersByRoom);
@@ -40,8 +48,9 @@ const Chat = () => {
       socket.off("room-message", handleRoomMessage);
       socket.off("users-by-room", handleUsersByRoom);
       socket.off("reply-error", handleReplyError);
+      setRender(false);
     };
-  };
+  }, [roomName, render]);
 
   const leaveRoom = useCallback(() => {
     if (!roomName || !userName) return;
@@ -74,8 +83,7 @@ const Chat = () => {
 
       socket.on("reply-error", handleMessageError);
       reset();
-
-      getmessages();
+      setRender(true);
     },
     [roomName, userName, reset]
   );
@@ -87,7 +95,7 @@ const Chat = () => {
   return (
     <div className={cls["chat-wrapper"]}>
       <div className={cls["user-wrapper"]}>
-        <p>Users</p>
+        <p className={cls["users-title"]}>Users</p>
         {users.map((user) => (
           <UserComp userName={user.name} key={user.id} />
         ))}
@@ -96,9 +104,7 @@ const Chat = () => {
         <div>
           <div className={cls["title-wrapper"]}>
             <p className={cls["room-name"]}>{roomName}</p>
-            <button onClick={leaveRoom}>
-              <img src="/logout.png" alt="" className="images" />
-            </button>
+            <button onClick={leaveRoom}><img src="/logout.png" alt="" className="images" /></button>
           </div>
           <div className={cls["messages"]}>
             {messages.map((message) => (
@@ -122,7 +128,7 @@ const Chat = () => {
             {...register("message", { required: true })}
           />
           <button type="submit">
-            <img src="/send.png" alt="" className="images" />
+              <img src="/send.png" alt=""  className="images"/>
           </button>
         </form>
       </div>
@@ -131,3 +137,4 @@ const Chat = () => {
 };
 
 export default Chat;
+

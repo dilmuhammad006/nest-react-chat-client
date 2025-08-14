@@ -4,7 +4,7 @@ const UserComp = (props: { userName: string }) => {
     <div className={cls["user"]}>
       <img
         alt="user avatar"
-        src="/avatar.jpg"
+        src="/avatar.png"
       />
       <p>{props.userName}</p>
     </div>
